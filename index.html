@@ -1,0 +1,2015 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Camello Bandido — La Volcánica | The Burger Gang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700&family=Rubik:wght@700;800;900&display=block" rel="stylesheet">
+<style>
+  :root {
+    --bg: #110E09;
+    --surface: #1A1510;
+    --paper: #F4EFE6;
+    --ink: #F4EFE6;
+    --body: rgba(244, 239, 230, .86);
+    --red: #E14B34;
+    --red-hover: #f05a42;
+    --teal: #1FA19B;
+    --dark-ink: #110E09;
+    --u: min(calc(100vw / 1440), calc(100svh / 810));
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  button {
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  #story {
+    position: relative;
+    height: calc(7 * 100svh);
+  }
+
+  #stage {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100svh;
+    overflow: hidden;
+    background: var(--bg);
+  }
+
+  #plate {
+    position: absolute;
+    z-index: 1;
+    display: block;
+    opacity: 0;
+    pointer-events: none;
+    user-select: none;
+    will-change: opacity;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  }
+
+  #cv {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+  }
+
+  .ui {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .ui a, .ui button { pointer-events: auto; }
+
+  /* Bandido street-poster badges & typography */
+  .eb {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(8 * var(--u));
+    padding: calc(7 * var(--u)) calc(14 * var(--u));
+    background: var(--red);
+    color: var(--paper);
+    font-family: 'Rubik', sans-serif;
+    font-weight: 800;
+    font-size: calc(14.5 * var(--u));
+    letter-spacing: .09em;
+    line-height: 1;
+    text-transform: uppercase;
+    transform: rotate(-1.5deg);
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, .45);
+  }
+
+  .eb-teal {
+    background: var(--teal);
+    color: #0D1615;
+  }
+
+  .x-mark {
+    display: inline-block;
+    color: var(--red);
+    font-family: 'Rubik', sans-serif;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .h {
+    font-family: 'Rubik', sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: calc(52 * var(--u));
+    line-height: .98;
+    letter-spacing: -.015em;
+    color: var(--paper);
+  }
+
+  .h .accent-red { color: var(--red); }
+  .h .accent-teal { color: var(--teal); }
+
+  .p {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    font-size: calc(19.5 * var(--u));
+    line-height: 1.48;
+    color: var(--body);
+  }
+
+  .p strong {
+    color: var(--paper);
+    font-weight: 700;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: calc(52 * var(--u));
+    padding: 0 calc(26 * var(--u));
+    gap: calc(14 * var(--u));
+    font-family: 'Rubik', sans-serif;
+    font-weight: 800;
+    font-size: calc(14.5 * var(--u));
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--paper);
+    border: 2px solid var(--red);
+    border-radius: 999px;
+    white-space: nowrap;
+    transition: background-color .22s ease, transform .18s ease;
+  }
+
+  .btn svg {
+    width: calc(20 * var(--u));
+    height: calc(12 * var(--u));
+    flex-shrink: 0;
+  }
+
+  .btn:hover {
+    background: var(--red);
+    transform: translateY(-1px);
+  }
+
+  .btn-fill {
+    background: var(--red);
+    border-color: var(--red);
+    color: var(--paper);
+    height: calc(54 * var(--u));
+    padding: 0 calc(30 * var(--u));
+    box-shadow: 0 6px 20px rgba(225, 75, 52, .32);
+  }
+
+  .btn-fill:hover {
+    background: var(--red-hover);
+    border-color: var(--red-hover);
+  }
+
+  .reveal { opacity: 0; }
+
+  /* Nav */
+  #nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    height: calc(70 * var(--u));
+    padding: 0 calc(28 * var(--u));
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  #nav > * { pointer-events: auto; }
+
+  #menu-btn {
+    width: calc(28 * var(--u));
+    height: calc(19 * var(--u));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  #menu-btn span {
+    display: block;
+    width: 100%;
+    height: 2.5px;
+    background: var(--paper);
+    border-radius: 1px;
+  }
+
+  #menu-btn span:nth-child(2) {
+    background: var(--red);
+    width: 78%;
+  }
+
+  /* Left brand lockup with Camello mascot */
+  #brand-left {
+    margin-left: calc(22 * var(--u));
+    display: inline-flex;
+    align-items: center;
+    gap: calc(10 * var(--u));
+  }
+
+  .camel-ico {
+    width: calc(30 * var(--u));
+    height: calc(34 * var(--u));
+    flex-shrink: 0;
+  }
+
+  .brand-stack {
+    display: flex;
+    flex-direction: column;
+    line-height: .9;
+  }
+
+  .brand-stack strong {
+    font-family: 'Rubik', sans-serif;
+    font-weight: 900;
+    font-size: calc(16.5 * var(--u));
+    letter-spacing: .02em;
+    color: var(--paper);
+  }
+
+  .brand-stack small {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: calc(7.5 * var(--u));
+    letter-spacing: .18em;
+    color: var(--red);
+    margin-top: calc(3 * var(--u));
+  }
+
+  /* Centred logo */
+  #logo-center {
+    position: absolute;
+    left: 50%;
+    top: calc(36 * var(--u));
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    gap: calc(10 * var(--u));
+    font-family: 'Rubik', sans-serif;
+    font-weight: 900;
+    font-size: calc(30 * var(--u));
+    letter-spacing: .01em;
+    line-height: 1;
+    color: var(--paper);
+    white-space: nowrap;
+  }
+
+  #logo-center .x-sep {
+    color: var(--red);
+    font-size: .78em;
+    transform: rotate(-8deg);
+    display: inline-block;
+  }
+
+  .nav-links {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: calc(28 * var(--u));
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: calc(12.5 * var(--u));
+    letter-spacing: .13em;
+    text-transform: uppercase;
+  }
+
+  .nav-links a {
+    transition: color .2s ease;
+    position: relative;
+  }
+
+  .nav-links a:hover { color: var(--red); }
+
+  #nav-order {
+    margin-left: calc(24 * var(--u));
+    height: calc(38 * var(--u));
+    padding: 0 calc(18 * var(--u));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(6 * var(--u));
+    font-family: 'Rubik', sans-serif;
+    font-weight: 800;
+    font-size: calc(12 * var(--u));
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--paper);
+    background: var(--red);
+    border-radius: 999px;
+    white-space: nowrap;
+    transition: background-color .22s ease;
+  }
+
+  #nav-order:hover { background: var(--red-hover); }
+
+  #ig-btn {
+    margin-left: calc(16 * var(--u));
+    width: calc(32 * var(--u));
+    height: calc(32 * var(--u));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--paper);
+    border: 1.5px solid rgba(244, 239, 230, .28);
+    border-radius: 50%;
+    flex-shrink: 0;
+    transition: border-color .2s ease, color .2s ease;
+  }
+
+  #ig-btn:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+  }
+
+  #ig-btn svg { width: 52%; height: 52%; }
+
+  /* Floating Camello Bandido button */
+  #chat {
+    position: fixed;
+    z-index: 21;
+    right: calc(26 * var(--u));
+    bottom: calc(50vh - 392 * var(--u));
+    width: calc(70 * var(--u));
+    height: calc(70 * var(--u));
+    border-radius: 50%;
+    background: var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .48);
+    transition: transform .2s ease, background-color .2s ease;
+  }
+
+  #chat:hover {
+    transform: scale(1.06);
+    background: var(--red-hover);
+  }
+
+  #chat svg { width: 54%; height: 54%; }
+
+  /* Section 1 */
+  #s1a {
+    position: absolute;
+    left: calc(50% + (74 - 720) * var(--u));
+    top: calc(50% + (212 - 405) * var(--u));
+    will-change: opacity, transform;
+  }
+
+  #s1a h1 {
+    margin-top: calc(22 * var(--u));
+    font-size: calc(50 * var(--u));
+    line-height: 1.01;
+  }
+
+  #s1a .btn {
+    margin-top: calc(24 * var(--u));
+    padding: 0 calc(28 * var(--u));
+  }
+
+  #s1b {
+    position: absolute;
+    left: calc(50% + (988 - 720) * var(--u));
+    top: calc(50% + (248 - 405) * var(--u));
+    will-change: opacity, transform;
+  }
+
+  #s1b h2 {
+    font-size: calc(48 * var(--u));
+    line-height: 1;
+    letter-spacing: -.01em;
+  }
+
+  #s1b .p {
+    margin-top: calc(18 * var(--u));
+    width: calc(375 * var(--u));
+  }
+
+  #s1b .gang-chip {
+    margin-top: calc(16 * var(--u));
+    display: inline-flex;
+    align-items: center;
+    gap: calc(7 * var(--u));
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: calc(11 * var(--u));
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+
+  #s1b .btn { display: none; }
+
+  /* Section 2 */
+  #s2t {
+    position: absolute;
+    left: 50%;
+    top: calc(50% + (56 - 405) * var(--u));
+    transform: translate(-50%, 0);
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    will-change: opacity, transform;
+    white-space: nowrap;
+  }
+
+  #s2t .h {
+    margin-top: calc(20 * var(--u));
+    font-size: calc(50 * var(--u));
+  }
+
+  .lab {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: calc(12 * var(--u));
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: calc(15 * var(--u));
+    letter-spacing: .13em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transform: translateY(-50%);
+    opacity: 0;
+    visibility: hidden;
+    will-change: opacity;
+    color: var(--paper);
+  }
+
+  .lab-line {
+    position: relative;
+    height: 1.5px;
+    background: rgba(244, 239, 230, .72);
+    transform-origin: left center;
+    flex-shrink: 0;
+  }
+
+  .lab-line::before {
+    content: '';
+    position: absolute;
+    left: -3px;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--red);
+    transform: translateY(-50%);
+  }
+
+  .arrow-btn {
+    position: absolute;
+    top: calc(50% + 47 * var(--u));
+    transform: translateY(-50%);
+    width: calc(20 * var(--u));
+    height: calc(40 * var(--u));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--paper);
+    opacity: 0;
+    visibility: hidden;
+    will-change: opacity;
+    transition: color .2s ease;
+  }
+
+  .arrow-btn:hover { color: var(--red); }
+  .arrow-btn svg { width: 100%; height: 100%; }
+  #prev { left: calc(28 * var(--u)); }
+  #next { right: calc(28 * var(--u)); }
+
+  #dash {
+    position: absolute;
+    left: 50%;
+    top: calc(50% + (793 - 405) * var(--u));
+    transform: translateX(-50%);
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: calc(16 * var(--u));
+    pointer-events: none;
+    will-change: opacity;
+  }
+
+  #dash span {
+    display: block;
+    width: calc(44 * var(--u));
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(244, 239, 230, .35);
+    transition: background-color .4s ease;
+  }
+
+  #dash span.on { background: var(--red); }
+
+  /* Section 3 */
+  #s3t {
+    position: absolute;
+    left: calc(50% + (76 - 720) * var(--u));
+    top: calc(50% + (52 - 405) * var(--u));
+    opacity: 0;
+    visibility: hidden;
+    will-change: opacity, transform;
+  }
+
+  #s3t .h { font-size: calc(44 * var(--u)); }
+
+  #s3t .sub-tag {
+    margin-top: calc(10 * var(--u));
+    display: inline-block;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: calc(14 * var(--u));
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+
+  #s3t .btn { margin-top: calc(18 * var(--u)); }
+
+  .tag {
+    position: absolute;
+    transform: translateX(-50%);
+    opacity: 0;
+    visibility: hidden;
+    will-change: opacity;
+  }
+
+  .tag-in {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(5 * var(--u));
+    will-change: transform;
+  }
+
+  .tag-word {
+    font-family: 'Rubik', sans-serif;
+    font-weight: 800;
+    font-size: calc(13.5 * var(--u));
+    letter-spacing: .08em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--paper);
+  }
+
+  .tag-price {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: calc(11 * var(--u));
+    letter-spacing: .06em;
+    padding: calc(2 * var(--u)) calc(7 * var(--u));
+    border-radius: 999px;
+    background: rgba(244, 239, 230, .12);
+    color: var(--teal);
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .tag-hero .tag-word { color: var(--red); }
+  .tag-hero .tag-price {
+    background: var(--red);
+    color: var(--paper);
+  }
+
+  .tag-tick {
+    width: 1.5px;
+    height: calc(15 * var(--u));
+    background: rgba(244, 239, 230, .75);
+  }
+
+  .tag-hero .tag-tick { background: var(--red); }
+
+  /* Carta Overlay Modal (inspired directly by the Camello Bandido paper menu) */
+  #carta-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(11, 9, 7, .82);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+  }
+
+  #carta-modal.open { display: flex; }
+
+  .carta-sheet {
+    position: relative;
+    width: min(920px, 100%);
+    max-height: 90svh;
+    overflow-y: auto;
+    background: var(--paper);
+    color: var(--dark-ink);
+    border-radius: 12px;
+    padding: 28px 28px 24px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, .65);
+  }
+
+  .carta-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid rgba(17, 14, 9, .14);
+  }
+
+  .carta-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .carta-brand strong {
+    display: block;
+    font-family: 'Rubik', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    line-height: .95;
+  }
+
+  .carta-brand span {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 10px;
+    letter-spacing: .16em;
+    color: var(--red);
+  }
+
+  #carta-close {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--dark-ink);
+    color: var(--paper);
+    font-family: 'Rubik', sans-serif;
+    font-weight: 900;
+    font-size: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  #carta-close:hover { background: var(--red); }
+
+  .carta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-top: 22px;
+  }
+
+  .carta-sec-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--dark-ink);
+    color: var(--paper);
+    font-family: 'Rubik', sans-serif;
+    font-weight: 900;
+    font-size: 15px;
+    letter-spacing: .08em;
+    padding: 6px 14px;
+    transform: rotate(-1.5deg);
+    margin-bottom: 14px;
+  }
+
+  .carta-sec-title i {
+    color: var(--red);
+    font-style: normal;
+  }
+
+  .menu-item {
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed rgba(17, 14, 9, .18);
+  }
+
+  .menu-item:last-child { border-bottom: none; margin-bottom: 0; }
+
+  .menu-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    font-family: 'Rubik', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: .02em;
+  }
+
+  .menu-item.hero-item .menu-row { color: var(--red); }
+
+  .menu-es {
+    margin-top: 3px;
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 600;
+    color: #241F19;
+  }
+
+  .menu-en {
+    margin-top: 2px;
+    font-size: 11px;
+    line-height: 1.35;
+    font-weight: 500;
+    color: var(--red);
+  }
+
+  .extras-box {
+    margin-top: 16px;
+    background: var(--red);
+    color: var(--paper);
+    padding: 14px 16px;
+    border-radius: 10px;
+  }
+
+  .extras-box h4 {
+    font-family: 'Rubik', sans-serif;
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: .08em;
+    margin-bottom: 8px;
+  }
+
+  .extras-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 14px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .allergen-bar {
+    margin-top: 18px;
+    background: var(--teal);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .05em;
+  }
+
+  /* Local loader bar */
+  #loader {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    z-index: 30;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: calc(100vw - 32px);
+    padding: 12px 16px;
+    background: rgba(23, 19, 15, .95);
+    border: 1.5px solid var(--red);
+    border-radius: 16px;
+    backdrop-filter: blur(8px);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11.5px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, .6);
+  }
+
+  #loader.show { display: flex; }
+  #loader-title { color: var(--paper); margin-right: 4px; font-weight: 700; }
+
+  .clip-pick {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1.5px solid var(--red);
+    color: var(--paper);
+    font-weight: 700;
+    font-size: 11px;
+    cursor: pointer;
+    transition: background-color .2s ease;
+  }
+
+  .clip-pick:hover { background: rgba(225, 75, 52, .2); }
+  .clip-pick.ready { background: var(--teal); border-color: var(--teal); color: #091312; }
+
+  .clip-pick input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+
+  @media (max-width: 820px) {
+    :root { --u: 1px; }
+
+    #story { height: calc(6.2 * 100svh); }
+
+    #nav { height: 64px; padding: 0 16px; }
+    #menu-btn { width: 24px; height: 16px; }
+    #brand-left, .nav-links, #ig-btn { display: none; }
+
+    #logo-center {
+      left: 46%;
+      top: 32px;
+      font-size: clamp(14px, 4vw, 20px);
+      gap: 6px;
+    }
+
+    #nav-order {
+      margin-left: auto;
+      height: 30px;
+      padding: 0 12px;
+      font-size: 10px;
+      letter-spacing: .1em;
+    }
+
+    .eb { font-size: 10.5px; padding: 5px 10px; }
+    .h {
+      font-size: clamp(27px, 6.2vw, 44px);
+      line-height: 1.02;
+    }
+    .p { font-size: clamp(14px, 2.2vw, 17px); line-height: 1.42; }
+
+    .btn, .btn-fill {
+      height: 40px;
+      padding: 0 18px;
+      font-size: 11.5px;
+      gap: 10px;
+    }
+    .btn svg { width: 16px; height: 9px; }
+
+    #s1a { left: 20px; top: 82px; }
+    #s1a h1 { font-size: clamp(27px, 6.2vw, 44px); margin-top: 12px; }
+    #s1a .btn { display: none; }
+
+    #s1b { left: 20px; right: 20px; top: auto; bottom: 66px; }
+    #s1b h2, #s1b .gang-chip { display: none; }
+    #s1b .p { margin-top: 0; width: auto; max-width: 330px; }
+    #s1b .btn { display: inline-flex; margin-top: 14px; }
+
+    #s2t { top: 82px; width: calc(100% - 40px); white-space: normal; }
+    #s2t .h { font-size: clamp(21px, 5.4vw, 38px); margin-top: 10px; }
+
+    .arrow-btn { display: none; }
+    .lab { font-size: 9px; gap: 6px; letter-spacing: .09em; }
+
+    #s3t { left: 20px; top: 82px; }
+    #s3t .h { font-size: clamp(26px, 6vw, 42px); }
+    #s3t .sub-tag { font-size: 10.5px; margin-top: 6px; }
+    #s3t .btn { margin-top: 12px; }
+
+    .tag-in { gap: 3px; }
+    .tag-word { font-size: 8px; letter-spacing: .05em; }
+    .tag-price { display: none; }
+    .tag-tick { height: 7px; }
+
+    #dash { top: auto; bottom: 22px; gap: 10px; }
+    #dash span { width: 28px; }
+    #chat { width: 50px; height: 50px; right: 16px; bottom: 16px; }
+
+    .carta-grid { grid-template-columns: 1fr; }
+    .extras-list { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav" aria-label="Navegación principal">
+  <button id="menu-btn" type="button" aria-label="Abrir carta completa">
+    <span></span><span></span><span></span>
+  </button>
+
+  <a id="brand-left" href="/" data-open-carta>
+    <!-- Camello Bandido Mascot SVG (silhouette + X eyes) -->
+    <svg class="camel-ico" viewBox="0 0 64 72" fill="none" aria-hidden="true">
+      <path d="M18 68V42c-7-3-11-9-11-17 0-5 2-9 6-12l-2-7 7 3c2-2 5-3 9-3l3-5 4 5c4 1 7 3 9 6l9 3c4 1 6 4 6 8v5c0 4-3 7-7 7h-9l-2 10v21H18z" fill="#F4EFE6"/>
+      <path d="M27 21l4 4m0-4l-4 4M40 21l4 4m0-4l-4 4" stroke="#E14B34" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+    <div class="brand-stack">
+      <strong>CAMELLO BANDIDO</strong>
+      <small>THE BURGER GANG!</small>
+    </div>
+  </a>
+
+  <a id="logo-center" href="/" data-open-carta>
+    <span>CAMELLO</span>
+    <span class="x-sep">✕</span>
+    <span>BANDIDO</span>
+  </a>
+
+  <div class="nav-links">
+    <a href="/" data-open-carta>BURGERS</a>
+    <a href="/" data-open-carta>ENTRANTES</a>
+    <a href="/" data-open-carta>EXTRAS</a>
+  </div>
+
+  <a id="nav-order" href="/" data-open-carta>VER CARTA</a>
+
+  <a id="ig-btn" href="https://instagram.com/camellobandido" target="_blank" rel="noopener" aria-label="@camellobandido en Instagram">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="5"/>
+      <circle cx="12" cy="12" r="4"/>
+      <circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>
+    </svg>
+  </a>
+</nav>
+
+<button id="chat" type="button" aria-label="Abrir carta de Camello Bandido" data-open-carta>
+  <svg viewBox="0 0 64 72" fill="none" aria-hidden="true">
+    <path d="M18 66V41c-7-3-11-9-11-17 0-5 2-9 6-12l-2-7 7 3c2-2 5-3 9-3l3-5 4 5c4 1 7 3 9 6l9 3c4 1 6 4 6 8v5c0 4-3 7-7 7h-9l-2 10v19H18z" fill="#110E09"/>
+    <path d="M27 21l4 4m0-4l-4 4M40 21l4 4m0-4l-4 4" stroke="#F4EFE6" stroke-width="2.6" stroke-linecap="round"/>
+  </svg>
+</button>
+
+<div id="loader" role="region" aria-label="Cargar archivos locales">
+  <span id="loader-title">Carga tus archivos:</span>
+  <label class="clip-pick" id="pick-A">
+    <span>1 · clip1.mp4</span>
+    <input type="file" accept="video/mp4,.mp4">
+  </label>
+  <label class="clip-pick" id="pick-B">
+    <span>2 · clip2.mp4</span>
+    <input type="file" accept="video/mp4,.mp4">
+  </label>
+  <label class="clip-pick" id="pick-C">
+    <span>3 · clip3.mp4</span>
+    <input type="file" accept="video/mp4,.mp4">
+  </label>
+  <label class="clip-pick" id="pick-P">
+    <span>4 · plato.png</span>
+    <input type="file" accept="image/*">
+  </label>
+</div>
+
+<main id="story">
+  <div id="stage">
+    <img id="plate" alt="Las burgers de Camello Bandido">
+    <canvas id="cv"></canvas>
+
+    <!-- Sección 1 -->
+    <div id="u1" class="ui">
+      <div id="s1a">
+        <div class="eb reveal"><span>✕</span> LA VOLCÁNICA · 15,90 €</div>
+        <h1 class="h reveal">ENSÚCIATE<br>LAS MANOS,<br><span class="accent-red">CAPA A CAPA.</span></h1>
+        <a class="btn reveal" href="/" data-open-carta>
+          <span>VER LA CARTA</span>
+          <svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M0 6h20M15 1l5 5-5 5"/>
+          </svg>
+        </a>
+      </div>
+
+      <div id="s1b">
+        <h2 class="h reveal">SABOR<br><span class="accent-teal">BANDIDO.</span></h2>
+        <p class="p reveal"><strong>180 g de ternera</strong>, queso majorero frito, emmental fundido, rúcula y clásica salsa de <strong>mojo picón</strong> en pan brioche negro.</p>
+        <div class="gang-chip reveal"><span>✕</span> @CAMELLOBANDIDO · THE BURGER GANG</div>
+        <a class="btn reveal" href="/" data-open-carta>
+          <span>VER LA CARTA</span>
+          <svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M0 6h20M15 1l5 5-5 5"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Sección 2 -->
+    <div id="u2" class="ui">
+      <div id="s2t">
+        <div class="eb eb-teal"><span>✕</span> EL PLAN MAESTRO · LA VOLCÁNICA</div>
+        <h2 class="h">SABOR EN CADA CAPA.</h2>
+      </div>
+
+      <div class="lab" data-i="0"><span class="lab-line"></span><span>BRIOCHE NEGRO</span></div>
+      <div class="lab" data-i="1"><span class="lab-line"></span><span>MOJO PICÓN</span></div>
+      <div class="lab" data-i="2"><span class="lab-line"></span><span>TERNERA Y EMMENTAL</span></div>
+      <div class="lab" data-i="3"><span class="lab-line"></span><span>MAJORERO FRITO</span></div>
+
+      <button id="prev" class="arrow-btn" type="button" aria-label="Paso anterior">
+        <svg viewBox="0 0 26 44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M24 2L3 22l21 20"/>
+        </svg>
+      </button>
+      <button id="next" class="arrow-btn" type="button" aria-label="Siguiente paso">
+        <svg viewBox="0 0 26 44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 2l21 20L2 42"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Sección 3 -->
+    <div id="u3" class="ui">
+      <div id="s3t">
+        <h2 class="h">LAS BURGERS<br>DE <span class="accent-red">LA BANDA.</span></h2>
+        <div class="sub-tag">✕ LLEGÓ EL MOMENTO DE ENSUCIARSE LAS MANOS</div>
+        <br>
+        <a class="btn btn-fill" href="/" data-open-carta>
+          <span>CARTA COMPLETA</span>
+          <svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M0 6h20M15 1l5 5-5 5"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="tag" data-i="0"><div class="tag-in"><span class="tag-word">MENTE MAESTRA</span><span class="tag-price">10,90 €</span><span class="tag-tick"></span></div></div>
+      <div class="tag" data-i="1"><div class="tag-in"><span class="tag-word">FORAJIDA</span><span class="tag-price">12,90 €</span><span class="tag-tick"></span></div></div>
+      <div class="tag tag-hero" data-i="2"><div class="tag-in"><span class="tag-word">VOLCÁNICA</span><span class="tag-price">15,90 €</span><span class="tag-tick"></span></div></div>
+      <div class="tag" data-i="3"><div class="tag-in"><span class="tag-word">LA MÍTICA</span><span class="tag-price">12,90 €</span><span class="tag-tick"></span></div></div>
+      <div class="tag" data-i="4"><div class="tag-in"><span class="tag-word">TRUFADA</span><span class="tag-price">15,90 €</span><span class="tag-tick"></span></div></div>
+      <div class="tag" data-i="5"><div class="tag-in"><span class="tag-word">VEGGIE</span><span class="tag-price">13,90 €</span><span class="tag-tick"></span></div></div>
+    </div>
+
+    <div id="dash" aria-hidden="true">
+      <span class="on"></span><span></span><span></span>
+    </div>
+  </div>
+</main>
+
+<!-- Carta completa Camello Bandido -->
+<div id="carta-modal" role="dialog" aria-modal="true" aria-label="Carta de Camello Bandido">
+  <div class="carta-sheet">
+    <div class="carta-top">
+      <div class="carta-brand">
+        <svg width="36" height="40" viewBox="0 0 64 72" fill="none" aria-hidden="true">
+          <path d="M18 68V42c-7-3-11-9-11-17 0-5 2-9 6-12l-2-7 7 3c2-2 5-3 9-3l3-5 4 5c4 1 7 3 9 6l9 3c4 1 6 4 6 8v5c0 4-3 7-7 7h-9l-2 10v21H18z" fill="#110E09"/>
+          <path d="M27 21l4 4m0-4l-4 4M40 21l4 4m0-4l-4 4" stroke="#F4EFE6" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <strong>CAMELLO BANDIDO</strong>
+          <span>THE BURGER GANG! · @CAMELLOBANDIDO</span>
+        </div>
+      </div>
+      <button id="carta-close" type="button" aria-label="Cerrar carta">✕</button>
+    </div>
+
+    <div class="carta-grid">
+      <div>
+        <div class="carta-sec-title"><span>ENTRANTES</span><i>✕ STARTERS</i></div>
+        <div class="menu-item">
+          <div class="menu-row"><span>YUCA PÍCARA</span><span>5,50 €</span></div>
+          <div class="menu-es">Palitos de yuca frita, crujientes por fuera y suaves por dentro, con cremosa salsa de ajo.</div>
+          <div class="menu-en">Fried yucca sticks, crunchy outside, soft inside, with creamy garlic sauce.</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-row"><span>TRUFADAS ATREVIDAS</span><span>7,50 €</span></div>
+          <div class="menu-es">Legendarias chips de patata con salsa casera de trufa negra y parmesano espolvoreado.</div>
+          <div class="menu-en">Legendary potato chips with homemade black truffle sauce and parmesan cheese.</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-row"><span>FRIES DE BONIATO AVENTURERO</span><span>7,00 €</span></div>
+          <div class="menu-es">Acompañadas de kétchup de remolacha y allioli verde casero con un toque de cilantro.</div>
+          <div class="menu-en">Fried sweet potatoes with beet ketchup and homemade green garlic sauce.</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-row"><span>MANDOCAS DE PLÁTANO REBELDE</span><span>6,00 €</span></div>
+          <div class="menu-es">Enrollado de plátano isleño frito con queso de mano venezolano (4 uds).</div>
+          <div class="menu-en">Fried island plantain roll filled with Venezuelan hand cheese (4 pieces).</div>
+        </div>
+
+        <div class="extras-box">
+          <h4>✕ EXTRAS! SER BANDIDO ES AÑADIR EXTRAS SIN VERGÜENZA</h4>
+          <div class="extras-list">
+            <span>Bacon · 1 €</span><span>Cebolla caramelizada · 1 €</span>
+            <span>Queso emmental · 0,90 €</span><span>Champiñones · 1 €</span>
+            <span>Queso cheddar · 0,90 €</span><span>Allioli verde / Mojo picón · 1 €</span>
+            <span>180g carne ternera · 4,50 €</span><span>Salsa trufada · 1,50 €</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="carta-sec-title"><span>LAS BURGERS</span><i>✕ THE BURGERS</i></div>
+        <div class="menu-item">
+          <div class="menu-row"><span>LA MENTE MAESTRA</span><span>10,90 €</span></div>
+          <div class="menu-es">Ternera 180 g, queso emmental, rúcula, tomate, cebolla roja y salsa Camello Bandido en pan brioche.</div>
+        </div>
+        <div class="menu-item hero-item">
+          <div class="menu-row"><span>★ LA VOLCÁNICA</span><span>15,90 €</span></div>
+          <div class="menu-es">Ternera 180 g, queso majorero frito, emmental fundido, rúcula y salsa de mojo picón en pan brioche negro.</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-row"><span>LA FORASTERA</span><span>11,90 €</span></div>
+          <div class="menu-es">Ternera 180 g, cheddar y emmental, pepinillo encurtido casero y salsa verde de ajo en pan brioche.</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-row"><span>LA FORAJIDA</span><span>12,90 €</span></div>
+          <div class="menu-es">Ternera 180 g, bacon crujiente, cheddar y emmental, y salsa de bacon casera en pan brioche.</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-row"><span>LA MÍTICA DE POLLO</span><span>12,90 €</span></div>
+          <div class="menu-es">Pollo crujiente, rúcula, tomate canario, cebolla roja y salsa Camello Bandido en pan brioche.</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-row"><span>MISTERIOSA VEGGIE</span><span>13,90 €</span></div>
+          <div class="menu-es">Heura crujiente, rúcula, tomate canario y veganesa verde de ajo en pan brioche o pan vegano.</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-row"><span>LA TRUFADA ZAFADA</span><span>15,90 €</span></div>
+          <div class="menu-es">Ternera 180 g, champiñones salteados, emmental, cebolla caramelizada y salsa de trufa negra en brioche.</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-row"><span>PACK BANDIDITO (PEQUES)</span><span>9,90 €</span></div>
+          <div class="menu-es">Ternera 100 g y queso cheddar en pan brioche + chips de patata.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="allergen-bar">
+      <strong>ALÉRGENOS / ALLERGENS</strong>
+      <span>✕ Gluten · Lácteos · Huevo · Mostaza · Frutos Secos · Opción Vegana</span>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  const ASSETS = {
+    A: './clip1.mp4',
+    B: './clip2.mp4',
+    C: './clip3.mp4',
+    plateCandidates: [
+      './plato.png', './plato.jpg', './plato.webp', './plato.jpeg',
+      './plate.png', './plate.jpg', './plate.webp', './imagen5.png', './imagen5.jpg'
+    ],
+    mp4box: 'https://unpkg.com/mp4box@0.5.2/dist/mp4box.all.min.js'
+  };
+
+  const BG = '#110E09';
+  const FPS = 24;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Carta modal triggers
+  const cartaModal = document.getElementById('carta-modal');
+  const cartaClose = document.getElementById('carta-close');
+  function openCarta(e) {
+    if (e) e.preventDefault();
+    cartaModal.classList.add('open');
+  }
+  function closeCarta() {
+    cartaModal.classList.remove('open');
+  }
+  document.querySelectorAll('[data-open-carta], #menu-btn').forEach(el => {
+    el.addEventListener('click', openCarta);
+  });
+  cartaClose.addEventListener('click', closeCarta);
+  cartaModal.addEventListener('click', e => {
+    if (e.target === cartaModal) closeCarta();
+  });
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeCarta();
+  });
+
+  const story = document.getElementById('story');
+  const stage = document.getElementById('stage');
+  const plate = document.getElementById('plate');
+  const cv = document.getElementById('cv');
+  const ctx = cv.getContext('2d', { alpha: true });
+
+  const s1a = document.getElementById('s1a');
+  const s1b = document.getElementById('s1b');
+  const s2t = document.getElementById('s2t');
+  const s3t = document.getElementById('s3t');
+  const prevBtn = document.getElementById('prev');
+  const nextBtn = document.getElementById('next');
+  const dashEl = document.getElementById('dash');
+  const dashes = Array.from(dashEl.children);
+  const labEls = Array.from(document.querySelectorAll('.lab'));
+  const tagEls = Array.from(document.querySelectorAll('.tag'));
+  const loaderEl = document.getElementById('loader');
+
+  const clipBlobs = { A: [], B: [], C: [] };
+  const clipMax = { A: -1, B: -1, C: -1 };
+  const clipReady = { A: false, B: false, C: false };
+  let plateLoaded = false;
+
+  function checkHideLoader() {
+    if (clipReady.A && clipReady.B && clipReady.C && plateLoaded) {
+      loaderEl.classList.remove('show');
+    }
+  }
+
+  let plateIdx = 0;
+  function loadNextPlate() {
+    if (plateLoaded || plateIdx >= ASSETS.plateCandidates.length) {
+      if (!plateLoaded) loaderEl.classList.add('show');
+      return;
+    }
+    plate.src = ASSETS.plateCandidates[plateIdx++];
+  }
+
+  plate.addEventListener('load', () => {
+    if (plate.naturalWidth > 0) {
+      plateLoaded = true;
+      const pickP = document.getElementById('pick-P');
+      pickP.classList.add('ready');
+      pickP.querySelector('span').textContent = '4 · plato ✓';
+      checkHideLoader();
+    }
+  });
+  plate.addEventListener('error', loadNextPlate);
+  loadNextPlate();
+
+  document.getElementById('pick-P').querySelector('input').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    plateLoaded = false;
+    plate.src = URL.createObjectURL(file);
+  });
+
+  const LAB_ANCHORS = [
+    { fx: 0.59, fy: 0.145 },
+    { fx: 0.62, fy: 0.295 },
+    { fx: 0.63, fy: 0.560 },
+    { fx: 0.64, fy: 0.720 }
+  ];
+
+  const TAG_SPEC = [
+    { x: 0.130, y: 0.350 },
+    { x: 0.310, y: 0.270 },
+    { x: 0.495, y: 0.410 },
+    { x: 0.585, y: 0.180 },
+    { x: 0.745, y: 0.350 },
+    { x: 0.905, y: 0.290 }
+  ];
+
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const seg = (v, a, b) => clamp((v - a) / (b - a), 0, 1);
+  const smoothstep = t => t * t * (3 - 2 * t);
+  const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+  const easeInOutCubic = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+  let W = window.innerWidth;
+  let H = stage.offsetHeight || window.innerHeight;
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let isMob = W <= 820;
+  let u = isMob ? 1 : Math.min(W / 1440, H / 810);
+  let plateRect = { x: 0, y: 0, w: 0, h: 0 };
+
+  function getFramePlacement(s) {
+    const k2 = easeInOutCubic(seg(s, 0.02, 0.14));
+    if (!isMob) {
+      const fw = lerp(1140, 1220, k2) * u;
+      const fh = fw * 9 / 16;
+      const fy = H / 2 + lerp(-355, -335, k2) * u;
+      const fx = W / 2 + lerp(0, -14, k2) * u - 0.50 * fw;
+      return { fx, fy, fw, fh };
+    } else {
+      const fw = 1.95 * W;
+      const fh = fw * 9 / 16;
+      const cx = lerp(0.5 * W, 0.39 * W, k2);
+      const cy = lerp(0.5 * H, 0.53 * H, k2);
+      const fx = cx - 0.50 * fw;
+      const fy = cy - 0.50 * fh;
+      return { fx, fy, fw, fh };
+    }
+  }
+
+  function updateLayout() {
+    W = window.innerWidth;
+    H = stage.offsetHeight || window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    isMob = W <= 820;
+    u = isMob ? 1 : Math.min(W / 1440, H / 810);
+    document.documentElement.style.setProperty('--u', isMob ? '1px' : `${u}px`);
+
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+
+    if (!isMob) {
+      const pw = 1440 * u;
+      const ph = 810 * u;
+      plateRect = { x: (W - pw) / 2, y: H / 2 - 405 * u, w: pw, h: ph };
+    } else {
+      const pw = 1.04 * W;
+      const ph = pw * 9 / 16;
+      const copyBottom = s3t.offsetTop + s3t.offsetHeight;
+      const topBound = copyBottom + 24;
+      const botBound = H - 70;
+      plateRect = { x: (W - pw) / 2, y: (topBound + botBound - ph) / 2, w: pw, h: ph };
+    }
+
+    plate.style.left = `${plateRect.x}px`;
+    plate.style.top = `${plateRect.y}px`;
+    plate.style.width = `${plateRect.w}px`;
+    plate.style.height = `${plateRect.h}px`;
+
+    const sec2Frame = getFramePlacement(0.40);
+    const targetEnd = isMob ? 0.64 * W : (W / 2 + 225 * u);
+
+    labEls.forEach((el, i) => {
+      const pt = LAB_ANCHORS[i];
+      const lineStart = sec2Frame.fx + pt.fx * sec2Frame.fw + (isMob ? 4 : 0);
+      const lineY = sec2Frame.fy + pt.fy * sec2Frame.fh;
+      const lineLen = Math.max(isMob ? 12 : 40 * u, targetEnd - lineStart);
+      el.style.left = `${lineStart}px`;
+      el.style.top = `${lineY}px`;
+      el.firstElementChild.style.width = `${lineLen}px`;
+    });
+
+    tagEls.forEach((el, i) => {
+      const spec = TAG_SPEC[i];
+      el.style.left = `${plateRect.x + spec.x * plateRect.w}px`;
+      el.style.top = `${plateRect.y + spec.y * plateRect.h}px`;
+      el.style.marginTop = '-0.6em';
+    });
+  }
+
+  window.addEventListener('resize', updateLayout);
+  updateLayout();
+
+  let lenis = null;
+  if (typeof Lenis !== 'undefined') {
+    lenis = new Lenis({
+      duration: 1.35,
+      easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true
+    });
+  }
+
+  function getMaxScroll() {
+    return Math.max(1, story.offsetHeight - (stage.offsetHeight || window.innerHeight));
+  }
+
+  function getScrollProgress() {
+    const sy = lenis ? lenis.scroll : (window.scrollY || window.pageYOffset || 0);
+    return clamp(sy / getMaxScroll(), 0, 1);
+  }
+
+  prevBtn.addEventListener('click', () => {
+    const target = 0.30 * getMaxScroll();
+    if (lenis) lenis.scrollTo(target, { duration: 1.2 });
+    else window.scrollTo({ top: target, behavior: 'smooth' });
+  });
+
+  nextBtn.addEventListener('click', () => {
+    const target = 0.40 * getMaxScroll();
+    if (lenis) lenis.scrollTo(target, { duration: 1.2 });
+    else window.scrollTo({ top: target, behavior: 'smooth' });
+  });
+
+  const reveals = Array.from(document.querySelectorAll('.reveal'));
+  if (reducedMotion) {
+    reveals.forEach(el => { el.style.opacity = '1'; el.style.transform = 'none'; });
+  } else {
+    let revealed = false;
+    const triggerReveal = () => {
+      if (revealed) return;
+      revealed = true;
+      reveals.forEach((el, i) => {
+        el.animate(
+          [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 900, delay: 100 + 70 * i, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' }
+        );
+      });
+    };
+    setTimeout(triggerReveal, 800);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(triggerReveal);
+    }
+  }
+
+  const MAX_CACHE = 60;
+  const bmpCache = new Map();
+  const pendingBitmaps = new Set();
+  const lastClipBitmap = { A: null, B: null, C: null };
+  let lastGlobalBitmap = null;
+
+  function clearClip(key) {
+    clipBlobs[key] = [];
+    clipMax[key] = -1;
+    clipReady[key] = false;
+    lastClipBitmap[key] = null;
+    for (const k of Array.from(bmpCache.keys())) {
+      if (k.startsWith(key + ':')) {
+        try { bmpCache.get(k).close(); } catch (_) {}
+        bmpCache.delete(k);
+      }
+    }
+  }
+
+  function touchCache(cacheKey, bmp) {
+    if (bmpCache.has(cacheKey)) bmpCache.delete(cacheKey);
+    bmpCache.set(cacheKey, bmp);
+    while (bmpCache.size > MAX_CACHE) {
+      const oldestKey = bmpCache.keys().next().value;
+      const oldestBmp = bmpCache.get(oldestKey);
+      bmpCache.delete(oldestKey);
+      if (oldestBmp && oldestBmp !== lastGlobalBitmap &&
+          oldestBmp !== lastClipBitmap.A &&
+          oldestBmp !== lastClipBitmap.B &&
+          oldestBmp !== lastClipBitmap.C) {
+        try { oldestBmp.close(); } catch (_) {}
+      }
+    }
+  }
+
+  function requestBitmap(key, idx) {
+    if (idx < 0 || !clipBlobs[key][idx]) return null;
+    const cacheKey = `${key}:${idx}`;
+    if (bmpCache.has(cacheKey)) {
+      const bmp = bmpCache.get(cacheKey);
+      bmpCache.delete(cacheKey);
+      bmpCache.set(cacheKey, bmp);
+      return bmp;
+    }
+    if (!pendingBitmaps.has(cacheKey)) {
+      pendingBitmaps.add(cacheKey);
+      createImageBitmap(clipBlobs[key][idx])
+        .then(bmp => {
+          pendingBitmaps.delete(cacheKey);
+          touchCache(cacheKey, bmp);
+        })
+        .catch(() => pendingBitmaps.delete(cacheKey));
+    }
+    return null;
+  }
+
+  function getBestBitmap(key, targetIdx) {
+    const exact = requestBitmap(key, targetIdx);
+    if (exact) {
+      lastClipBitmap[key] = exact;
+      lastGlobalBitmap = exact;
+      return exact;
+    }
+    for (let j = targetIdx - 1; j >= 0; j--) {
+      const prev = bmpCache.get(`${key}:${j}`);
+      if (prev) {
+        lastClipBitmap[key] = prev;
+        lastGlobalBitmap = prev;
+        return prev;
+      }
+    }
+    const maxI = clipMax[key];
+    for (let j = targetIdx + 1; j <= maxI; j++) {
+      const next = bmpCache.get(`${key}:${j}`);
+      if (next) return next;
+    }
+    return lastClipBitmap[key] || lastGlobalBitmap || null;
+  }
+
+  function prefetchAround(key, idx, dir) {
+    const maxI = clipMax[key];
+    if (maxI < 0) return;
+    const step = dir >= 0 ? 1 : -1;
+    for (let offset = -3; offset <= 8; offset++) {
+      requestBitmap(key, clamp(idx + offset * step, 0, maxI));
+    }
+  }
+
+  function createDecodeWorker() {
+    const workerSrc = `
+      importScripts(${JSON.stringify(ASSETS.mp4box)});
+      const FPS = ${FPS};
+      const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+      async function decodeBuffer(key, buf) {
+        buf.fileStart = 0;
+        const mp4 = MP4Box.createFile();
+        const off = new OffscreenCanvas(1600, 900);
+        const octx = off.getContext('2d');
+
+        let videoTrack = null;
+        let desc = null;
+        const rawSamples = [];
+        const frameQueue = [];
+        let pumping = false;
+        let pumpIdleResolve = null;
+        let decoderError = null;
+        let baseTs = null;
+
+        async function pumpFrames() {
+          if (pumping) return;
+          pumping = true;
+          try {
+            while (frameQueue.length > 0) {
+              const frame = frameQueue.shift();
+              if (baseTs === null) baseTs = frame.timestamp;
+              const i = Math.max(0, Math.round(((frame.timestamp - baseTs) / 1e6) * FPS));
+              octx.drawImage(frame, 0, 0, 1600, 900);
+              frame.close();
+              const blob = await off.convertToBlob({ type: 'image/jpeg', quality: 0.9 });
+              self.postMessage({ type: 'frame', key, i, blob });
+            }
+          } catch (err) {
+            decoderError = err;
+          } finally {
+            pumping = false;
+            if (pumpIdleResolve && frameQueue.length === 0) {
+              const r = pumpIdleResolve;
+              pumpIdleResolve = null;
+              r();
+            }
+          }
+        }
+
+        const decoder = new VideoDecoder({
+          output: frame => { frameQueue.push(frame); pumpFrames(); },
+          error: err => { decoderError = err; }
+        });
+
+        mp4.onReady = info => {
+          videoTrack = info.videoTracks[0];
+          const trak = mp4.getTrackById(videoTrack.id);
+          let box = null;
+          const entries = trak.mdia.minf.stbl.stsd.entries;
+          for (let i = 0; i < entries.length; i++) {
+            if (entries[i].avcC || entries[i].hvcC) {
+              box = entries[i].avcC || entries[i].hvcC;
+              break;
+            }
+          }
+          if (box) {
+            const stream = new DataStream(undefined, 0, DataStream.BIG_ENDIAN);
+            box.write(stream);
+            desc = new Uint8Array(stream.buffer.slice(8, stream.position));
+          }
+
+          decoder.configure({
+            codec: videoTrack.codec,
+            codedWidth: (videoTrack.video && videoTrack.video.width) || videoTrack.track_width || 1920,
+            codedHeight: (videoTrack.video && videoTrack.video.height) || videoTrack.track_height || 1080,
+            description: desc
+          });
+
+          mp4.setExtractionOptions(videoTrack.id, null, { nbSamples: 300 });
+          mp4.start();
+        };
+
+        mp4.onSamples = (id, user, samples) => {
+          for (let i = 0; i < samples.length; i++) rawSamples.push(samples[i]);
+        };
+
+        mp4.appendBuffer(buf);
+        mp4.flush();
+
+        for (let i = 0; i < rawSamples.length; i++) {
+          if (decoderError) throw decoderError;
+          while (decoder.decodeQueueSize > 8 || frameQueue.length > 8) {
+            await sleep(8);
+            if (decoderError) throw decoderError;
+          }
+          const s = rawSamples[i];
+          decoder.decode(new EncodedVideoChunk({
+            type: s.is_sync ? 'key' : 'delta',
+            timestamp: Math.round((s.cts * 1e6) / s.timescale),
+            duration: Math.round((s.duration * 1e6) / s.timescale),
+            data: s.data
+          }));
+        }
+
+        await decoder.flush();
+        if (pumping || frameQueue.length > 0) {
+          await new Promise(resolve => {
+            if (!pumping && frameQueue.length === 0) resolve();
+            else pumpIdleResolve = resolve;
+          });
+        }
+        decoder.close();
+        if (decoderError) throw decoderError;
+        self.postMessage({ type: 'done', key });
+      }
+
+      self.onmessage = async e => {
+        const { key, url, buffer } = e.data;
+        try {
+          let buf = buffer;
+          if (!buf) {
+            const res = await fetch(url, { mode: 'cors' });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            buf = await res.arrayBuffer();
+          }
+          await decodeBuffer(key, buf);
+        } catch (err) {
+          self.postMessage({ type: 'error', key, message: err && err.message ? err.message : String(err) });
+        }
+      };
+    `;
+    return new Worker(URL.createObjectURL(new Blob([workerSrc], { type: 'application/javascript' })));
+  }
+
+  function decodeSource(key, { url, buffer }, timeoutMs = 0) {
+    return new Promise(resolve => {
+      let settled = false;
+      let timer = null;
+      let gotAnyFrame = false;
+
+      const finish = ok => {
+        if (settled) return;
+        settled = true;
+        if (timer) clearTimeout(timer);
+        clipReady[key] = ok && gotAnyFrame;
+        resolve(clipReady[key]);
+      };
+
+      if (typeof VideoDecoder === 'undefined' || typeof OffscreenCanvas === 'undefined') {
+        finish(false);
+        return;
+      }
+
+      clearClip(key);
+      const worker = createDecodeWorker();
+      if (timeoutMs > 0) {
+        timer = setTimeout(() => { worker.terminate(); finish(gotAnyFrame); }, timeoutMs);
+      }
+
+      worker.onmessage = e => {
+        const msg = e.data;
+        if (msg.type === 'frame') {
+          gotAnyFrame = true;
+          clipBlobs[msg.key][msg.i] = msg.blob;
+          if (msg.i > clipMax[msg.key]) clipMax[msg.key] = msg.i;
+          if (msg.i === 0) requestBitmap(msg.key, 0);
+        } else if (msg.type === 'done') {
+          worker.terminate();
+          finish(true);
+        } else if (msg.type === 'error') {
+          worker.terminate();
+          finish(false);
+        }
+      };
+
+      worker.onerror = () => { worker.terminate(); finish(false); };
+
+      if (buffer) {
+        worker.postMessage({ key, buffer }, [buffer]);
+      } else {
+        // Fetch on the page (not in the blob: worker, where relative URLs
+        // cannot resolve), then hand the bytes to the worker.
+        fetch(new URL(url, location.href).href)
+          .then(res => {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.arrayBuffer();
+          })
+          .then(buf => worker.postMessage({ key, buffer: buf }, [buf]))
+          .catch(() => { worker.terminate(); finish(false); });
+      }
+    });
+  }
+
+  let introStart = null;
+  let introDone = reducedMotion;
+
+  decodeSource('A', { url: ASSETS.A }, 25000).then(okA => {
+    if (!okA) {
+      loaderEl.classList.add('show');
+      return;
+    }
+    const pA = document.getElementById('pick-A');
+    pA.classList.add('ready');
+    pA.querySelector('span').textContent = '1 · clip1 ✓';
+    if (!reducedMotion) introStart = performance.now();
+    else introDone = true;
+    requestBitmap('A', Math.min(clipMax.A, Math.round(5.0 * FPS)));
+
+    decodeSource('B', { url: ASSETS.B }, 0).then(okB => {
+      if (okB) {
+        const pB = document.getElementById('pick-B');
+        pB.classList.add('ready');
+        pB.querySelector('span').textContent = '2 · clip2 ✓';
+        requestBitmap('B', Math.min(clipMax.B, Math.round(5.5 * FPS)));
+      } else {
+        loaderEl.classList.add('show');
+      }
+      checkHideLoader();
+    });
+
+    decodeSource('C', { url: ASSETS.C }, 0).then(okC => {
+      if (okC) {
+        const pC = document.getElementById('pick-C');
+        pC.classList.add('ready');
+        pC.querySelector('span').textContent = '3 · clip3 ✓';
+      } else {
+        loaderEl.classList.add('show');
+      }
+      checkHideLoader();
+    });
+  });
+
+  ['A', 'B', 'C'].forEach(key => {
+    const label = document.getElementById(`pick-${key}`);
+    const input = label.querySelector('input');
+    const titleSpan = label.querySelector('span');
+    const originalTitle = titleSpan.textContent;
+
+    input.addEventListener('change', async () => {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      titleSpan.textContent = 'Cargando...';
+      const buf = await file.arrayBuffer();
+      const ok = await decodeSource(key, { buffer: buf }, 30000);
+      if (ok) {
+        label.classList.add('ready');
+        titleSpan.textContent = `${originalTitle} ✓`;
+        if (key === 'A' && !reducedMotion) {
+          introDone = false;
+          introStart = performance.now();
+        }
+        checkHideLoader();
+      } else {
+        titleSpan.textContent = 'Error MP4';
+      }
+    });
+  });
+
+  let prevS = 0;
+  let scrollDir = 1;
+
+  function resolveFilmState(s, now) {
+    if (s > 0.0005) introDone = true;
+
+    if (s <= 0.0005 && !introDone) {
+      if (introStart === null) return { clip: 'A', time: 0, seam: null };
+      const t = Math.min(5.0, (now - introStart) / 1000);
+      if (t >= 5.0) introDone = true;
+      return { clip: 'A', time: t, seam: null };
+    }
+
+    if (s <= 0.0005 && introDone) {
+      return { clip: 'A', time: 5.0, seam: null };
+    }
+
+    if (s <= 0.30) {
+      const t = lerp(0, 3.2, s / 0.30);
+      const seam = t < 0.4 ? { clip: 'A', time: 5.0, alpha: 1 - smoothstep(t / 0.4) } : null;
+      return { clip: 'B', time: t, seam };
+    }
+
+    if (s <= 0.40) {
+      const uSeg = (s - 0.30) / 0.10;
+      const t = lerp(3.2, 5.5, easeOutCubic(uSeg));
+      return { clip: 'B', time: t, seam: null };
+    }
+
+    if (s <= 0.55) {
+      return { clip: 'B', time: 5.5, seam: null };
+    }
+
+    if (s <= 0.75) {
+      const t = lerp(0, 7.2, (s - 0.55) / 0.20);
+      const seam = t < 0.4 ? { clip: 'B', time: 5.5, alpha: 1 - smoothstep(t / 0.4) } : null;
+      return { clip: 'C', time: t, seam };
+    }
+
+    return { clip: 'C', time: 7.2, seam: null };
+  }
+
+  function getClipFramePair(clip, time) {
+    const maxIdx = clipMax[clip];
+    if (maxIdx < 0) return { b0: lastGlobalBitmap, b1: null, frac: 0 };
+    const f = clamp(time * FPS, 0, maxIdx);
+    const i0 = Math.floor(f);
+    const i1 = Math.min(maxIdx, i0 + 1);
+    const frac = f - i0;
+    prefetchAround(clip, i0, scrollDir);
+    const b0 = getBestBitmap(clip, i0);
+    const b1 = frac > 0.001 && i1 !== i0 ? requestBitmap(clip, i1) : null;
+    return { b0, b1, frac };
+  }
+
+  function drawFrameWithStretch(bmp, x, y, w, h, stretchTop, alpha = 1) {
+    if (!bmp) return;
+    const sw = bmp.naturalWidth || bmp.width;
+    const sh = bmp.naturalHeight || bmp.height;
+    if (!sw || !sh) return;
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(bmp, x, y, w, h);
+    if (stretchTop && y > 0) {
+      const rows = sh * (2 / 900);
+      ctx.drawImage(bmp, 0, 0, sw, rows, x, 0, w, y + 0.75);
+    }
+    ctx.restore();
+  }
+
+  function drawFeatherAndMask(fx, fy, fw, fh) {
+    const feather = Math.max(40, 0.04 * fw);
+    ctx.fillStyle = BG;
+    if (fx > 0) ctx.fillRect(0, 0, fx + 0.5, H);
+    if (fx + fw < W) ctx.fillRect(fx + fw - 0.5, 0, W - (fx + fw) + 1, H);
+    if (fy + fh < H) ctx.fillRect(0, fy + fh - 0.5, W, H - (fy + fh) + 1);
+
+    const edgeH = Math.min(H, fy + fh);
+
+    const lgL = ctx.createLinearGradient(fx, 0, fx + feather, 0);
+    lgL.addColorStop(0, 'rgba(17,14,9,1)');
+    lgL.addColorStop(1, 'rgba(17,14,9,0)');
+    ctx.fillStyle = lgL;
+    ctx.fillRect(fx, 0, feather, edgeH);
+
+    const lgR = ctx.createLinearGradient(fx + fw, 0, fx + fw - feather, 0);
+    lgR.addColorStop(0, 'rgba(17,14,9,1)');
+    lgR.addColorStop(1, 'rgba(17,14,9,0)');
+    ctx.fillStyle = lgR;
+    ctx.fillRect(fx + fw - feather, 0, feather, edgeH);
+
+    const lgB = ctx.createLinearGradient(0, fy + fh, 0, fy + fh - feather);
+    lgB.addColorStop(0, 'rgba(17,14,9,1)');
+    lgB.addColorStop(1, 'rgba(17,14,9,0)');
+    ctx.fillStyle = lgB;
+    ctx.fillRect(fx, fy + fh - feather, fw, feather);
+  }
+
+  function renderCanvas(s, now) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const { fx, fy, fw, fh } = getFramePlacement(s);
+    const land = easeInOutCubic(seg(s, 0.75, 0.85));
+    const state = resolveFilmState(s, now);
+    const pair = getClipFramePair(state.clip, state.time);
+
+    if (land > 0) {
+      ctx.clearRect(0, 0, W, H);
+      if (!pair.b0) return;
+
+      const fadeOut = plateLoaded ? (1 - smoothstep(seg(s, 0.81, 0.87))) : 1;
+      if (fadeOut <= 0.001) return;
+
+      const startCx = fx + 0.50 * fw;
+      const startCy = fy + 0.55 * fh;
+      const k = (0.225 * plateRect.w) / (0.44 * fw);
+      const endCx = plateRect.x + 0.495 * plateRect.w;
+      const endCy = plateRect.y + 0.775 * plateRect.h - (0.81 - 0.55) * fh * k;
+
+      const curScale = lerp(1, k, land);
+      const curCx = lerp(startCx, endCx, land);
+      const curCy = lerp(startCy, endCy, land);
+      const curW = fw * curScale;
+      const curH = fh * curScale;
+      const curX = curCx - 0.50 * curW;
+      const curY = curCy - 0.55 * curH;
+
+      drawFrameWithStretch(pair.b0, curX, curY, curW, curH, false, fadeOut);
+      if (pair.b1) drawFrameWithStretch(pair.b1, curX, curY, curW, curH, false, pair.frac * fadeOut);
+
+      const mask = clamp(land * 3, 0, 1);
+      const mult = lerp(3, 1, mask);
+      const rx = 0.25 * curW * mult;
+      const ry = 0.34 * curH * mult;
+
+      ctx.save();
+      ctx.globalCompositeOperation = 'destination-in';
+      ctx.translate(curCx, curCy);
+      ctx.scale(rx, ry);
+      const rg = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+      rg.addColorStop(0, 'rgba(0,0,0,1)');
+      rg.addColorStop(0.75, 'rgba(0,0,0,1)');
+      rg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = rg;
+      ctx.fillRect(-curCx / rx - 1, -curCy / ry - 1, W / rx + 2, H / ry + 2);
+      ctx.restore();
+      return;
+    }
+
+    ctx.fillStyle = BG;
+    ctx.fillRect(0, 0, W, H);
+
+    if (pair.b0) {
+      drawFrameWithStretch(pair.b0, fx, fy, fw, fh, true, 1);
+      if (pair.b1) drawFrameWithStretch(pair.b1, fx, fy, fw, fh, true, pair.frac);
+    }
+
+    if (state.seam && state.seam.alpha > 0.001) {
+      const seamPair = getClipFramePair(state.seam.clip, state.seam.time);
+      if (seamPair.b0) drawFrameWithStretch(seamPair.b0, fx, fy, fw, fh, true, state.seam.alpha);
+    }
+
+    if (pair.b0) drawFeatherAndMask(fx, fy, fw, fh);
+  }
+
+  function updateUI(s) {
+    const plateOp = smoothstep(seg(s, 0.765, 0.845));
+    plate.style.opacity = plateOp;
+    plate.style.visibility = plateOp <= 0.001 ? 'hidden' : 'visible';
+
+    const s1Op = 1 - smoothstep(seg(s, 0.02, 0.085));
+    const s1Dy = -seg(s, 0, 0.1) * 60 * u;
+    const s1Vis = s1Op <= 0.001 ? 'hidden' : 'visible';
+    s1a.style.opacity = s1Op;
+    s1a.style.visibility = s1Vis;
+    s1a.style.transform = `translateY(${s1Dy}px)`;
+    s1b.style.opacity = s1Op;
+    s1b.style.visibility = s1Vis;
+    s1b.style.transform = `translateY(${s1Dy}px)`;
+
+    const s2InOp = smoothstep(seg(s, 0.06, 0.12));
+    const s2InDy = (1 - easeOutCubic(seg(s, 0.06, 0.13))) * 26 * u;
+    const s2OutOp = 1 - smoothstep(seg(s, 0.60, 0.72));
+    const s2OutDy = -easeInOutCubic(seg(s, 0.60, 0.72)) * 0.28 * H;
+    const s2Op = s2InOp * s2OutOp;
+    s2t.style.opacity = s2Op;
+    s2t.style.visibility = s2Op <= 0.001 ? 'hidden' : 'visible';
+    s2t.style.transform = `translate(-50%, ${s2InDy + s2OutDy}px)`;
+
+    const labOut = 1 - smoothstep(seg(s, 0.555, 0.585));
+    labEls.forEach((el, i) => {
+      const p = seg(s, 0.36 + 0.012 * i, 0.40 + 0.012 * i);
+      const op = smoothstep(p) * labOut;
+      const lineScale = 0.2 + 0.8 * easeOutCubic(p);
+      el.style.opacity = op;
+      el.style.visibility = op <= 0.001 ? 'hidden' : 'visible';
+      el.firstElementChild.style.transform = `scaleX(${lineScale})`;
+    });
+
+    const arrOp = smoothstep(seg(s, 0.10, 0.14)) * (1 - smoothstep(seg(s, 0.58, 0.66)));
+    const arrVis = arrOp <= 0.001 ? 'hidden' : 'visible';
+    prevBtn.style.opacity = arrOp;
+    prevBtn.style.visibility = arrVis;
+    nextBtn.style.opacity = arrOp;
+    nextBtn.style.visibility = arrVis;
+
+    const dashOp = 1 - smoothstep(seg(s, 0.68, 0.76));
+    dashEl.style.opacity = dashOp;
+    dashEl.style.visibility = dashOp <= 0.001 ? 'hidden' : 'visible';
+    const activeDash = s < 0.08 ? 0 : 1;
+    dashes[0].classList.toggle('on', activeDash === 0);
+    dashes[1].classList.toggle('on', activeDash === 1);
+    dashes[2].classList.remove('on');
+
+    const s3P = seg(s, 0.80, 0.88);
+    const s3Op = smoothstep(s3P);
+    const s3Dy = (1 - easeOutCubic(s3P)) * 30 * u;
+    s3t.style.opacity = s3Op;
+    s3t.style.visibility = s3Op <= 0.001 ? 'hidden' : 'visible';
+    s3t.style.transform = `translateY(${s3Dy}px)`;
+
+    tagEls.forEach((el, i) => {
+      const tp = seg(s, 0.83 + 0.01 * i, 0.89 + 0.01 * i);
+      const tOp = smoothstep(tp);
+      const tDy = (1 - easeOutCubic(tp)) * 10;
+      el.style.opacity = tOp;
+      el.style.visibility = tOp <= 0.001 ? 'hidden' : 'visible';
+      el.firstElementChild.style.transform = `translateY(${tDy}px)`;
+    });
+  }
+
+  function tick(now) {
+    if (lenis) lenis.raf(now);
+    const s = getScrollProgress();
+    if (Math.abs(s - prevS) > 1e-6) {
+      scrollDir = s >= prevS ? 1 : -1;
+      prevS = s;
+    }
+    updateUI(s);
+    renderCanvas(s, now);
+    requestAnimationFrame(tick);
+  }
+
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
